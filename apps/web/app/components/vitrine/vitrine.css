@@ -943,25 +943,29 @@ a.vitrine-instagram-follow:hover {
 .vitrine .vitrine-footer-logo img {
   width: clamp(64px, 5.6cqw, 108px);
 }
-.vitrine-footer-social {
-  position: absolute;
-  inset-block-start: 50%;
-  inset-inline-start: 50%;
-  translate: -50% -50%;
-  white-space: nowrap;
+.vitrine-footer-main {
+  display: grid;
+  grid-template-columns: 1fr repeat(3, auto);
+  align-items: start;
+  column-gap: clamp(26px, 3.4cqw, 66px);
 }
-.vitrine-footer-social ul {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.vitrine-footer-column {
+  font-size: clamp(12px, 1cqw, 19px);
+}
+.vitrine-footer-column ul {
+  display: grid;
+  gap: 0.45em;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.vitrine-footer-social li + li::before {
-  content: '|';
-  margin-inline: 1em;
-  font-size: 0.75em;
+.vitrine .vitrine-footer-title {
+  margin-block-end: 0.8em;
+  font-weight: 700;
+}
+.vitrine-footer-contact > a {
+  text-transform: none;
+  letter-spacing: 0.03em;
 }
 .vitrine-footer-logo {
   align-self: flex-start;
@@ -978,6 +982,8 @@ a.vitrine-instagram-follow:hover {
   align-items: flex-end;
   justify-content: space-between;
   gap: 12px;
+  padding-block-start: clamp(16px, 1.4cqw, 27px);
+  border-block-start: 1px solid rgb(255 255 255 / 30%);
   font-size: clamp(11px, 0.9cqw, 17px);
 }
 .vitrine-footer-credits > * {
@@ -1378,12 +1384,13 @@ a.vitrine-instagram-follow:hover {
   .vitrine-footer {
     flex-direction: column;
   }
-  .vitrine-footer-logo {
-    align-self: center;
+  .vitrine-footer-main {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 20px;
   }
-  .vitrine-footer-social {
-    position: static;
-    translate: none;
+  .vitrine-footer-logo,
+  .vitrine-footer-contact {
+    grid-column: 1 / -1;
   }
   .vitrine .vitrine-footer-visual {
     flex-basis: auto;
@@ -1394,24 +1401,24 @@ a.vitrine-instagram-follow:hover {
     --vitrine-footer-margin: 20px;
     box-sizing: border-box;
     width: 100%;
-    gap: 24px;
-    padding-block-start: 44px;
+    gap: 28px;
+    padding-block-start: 36px;
   }
   .vitrine .vitrine-footer-logo img {
-    width: 120px;
+    width: 96px;
   }
-  .vitrine-footer-social ul {
-    font-size: clamp(11px, 3.4cqw, 15px);
+  .vitrine-footer-column {
+    font-size: 14px;
   }
-  .vitrine-footer-social li {
-    white-space: nowrap;
+  .vitrine-footer-column ul {
+    gap: 0;
   }
-  .vitrine-footer-social li + li::before {
-    margin-inline: 0.6em;
-  }
-  .vitrine-footer-social a {
+  .vitrine-footer-column a {
     display: inline-block;
-    padding-block: 12px;
+    padding-block: 8px;
+  }
+  .vitrine .vitrine-footer-title {
+    margin-block-end: 4px;
   }
   .vitrine-footer-credits {
     font-size: 11px;
