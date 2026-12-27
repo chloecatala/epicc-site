@@ -587,7 +587,7 @@ body:has(.vitrine) {
   align-self: start;
   justify-self: end;
   z-index: 1;
-  max-width: calc(100% - var(--project-caption-inset) - 0.75cqw);
+  max-width: calc(100% - var(--project-caption-inset) - 2.25cqw);
   margin-block-start: var(--project-caption-top);
   margin-inline-end: calc(var(--project-caption-inset) + 0.75cqw);
   translate: 0 -50%;
@@ -614,7 +614,7 @@ body:has(.vitrine) {
 .vitrine-project-cartouche > span {
   display: grid;
   place-items: center;
-  min-width: 7.4cqw;
+  min-width: 6.4cqw;
   padding: 0.5em 0.6em;
   border-inline-end: 1px solid;
   text-align: center;
@@ -622,18 +622,20 @@ body:has(.vitrine) {
   flex-shrink: 0;
 }
 .vitrine-project-cartouche > .vitrine-project-lettering-cell {
-  --project-lettering-height: 4cqw;
+  /* Le nom manuscrit déborde un peu du cadre, sans toucher la date. */
+  --project-lettering-height: 5.6cqw;
   width: calc(
-    var(--project-lettering-height) * var(--project-lettering-ratio) + 0.6cqw
+    var(--project-lettering-height) * var(--project-lettering-ratio) - 0.8cqw
   );
-  padding: 0.3cqw;
+  padding: 0;
   border-inline-end: 0;
   flex-shrink: 1;
 }
 .vitrine-project-cartouche .vitrine-project-lettering {
-  width: 100%;
-  height: var(--project-lettering-height);
-  object-fit: contain;
+  width: calc(100% + 0.8cqw);
+  max-width: none;
+  height: auto;
+  margin: -0.95cqw -0.6cqw -0.95cqw -0.2cqw;
   pointer-events: none;
 }
 .vitrine-project:has(> .vitrine-project-preview) {
@@ -1318,12 +1320,11 @@ a.vitrine-instagram-follow:hover {
   .vitrine-project-cartouche > .vitrine-project-lettering-cell {
     grid-column: 1 / -1;
     width: auto;
-    padding: 6px;
     border-block-start: 1px solid;
   }
   .vitrine-project-more {
     display: block;
-    padding-block: 12px;
+    padding-block: 18px 12px;
     font:
       400 14px / 1.2 'Abhaya Libre',
       serif;
@@ -1331,7 +1332,11 @@ a.vitrine-instagram-follow:hover {
     text-transform: uppercase;
   }
   .vitrine-project-cartouche .vitrine-project-lettering {
-    height: clamp(64px, 20vw, 120px);
+    width: min(
+      100% + 12px,
+      clamp(82px, 26vw, 156px) * var(--project-lettering-ratio)
+    );
+    margin: -4px -6px -13px;
   }
   .vitrine-project[data-side] .vitrine-project-names {
     order: 1;
