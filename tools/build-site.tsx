@@ -266,7 +266,7 @@ const homeCover = {
   ),
   width: 1200,
   height: 630,
-  alt: 'Une main écrit « épicc » en rouge sur une assiette blanche.',
+  alt: 'Chloé Catala debout dans une rue commerçante, au milieu des passants.',
 };
 const requestedImages = new Map<string, number>();
 const covers = clientProjects.map(({ metadata }) => metadata.cover.file);
