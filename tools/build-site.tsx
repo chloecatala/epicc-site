@@ -266,7 +266,7 @@ const homeCover = {
   ),
   width: 1200,
   height: 630,
-  alt: 'Le mot « épicc » écrit en rouge sur une assiette blanche.',
+  alt: 'Une main écrit « épicc » en rouge sur une assiette blanche.',
 };
 const requestedImages = new Map<string, number>();
 const covers = clientProjects.map(({ metadata }) => metadata.cover.file);
