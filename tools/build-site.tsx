@@ -259,14 +259,17 @@ const icon = await writeAsset(
   await readFile(join(publicFiles, 'images/vitrine/epicc-icone.png')),
 );
 const homeCover = {
-  file: 'OpeningSignature.png',
-  alt: 'Chloé signe la vitrine d’un restaurant.',
+  image: await writeAsset(
+    'partage-epicc',
+    'jpg',
+    await readFile(join(publicFiles, 'images/vitrine/partage-epicc.jpg')),
+  ),
+  width: 1200,
+  height: 630,
+  alt: 'Le mot « épicc » écrit en rouge sur une assiette blanche.',
 };
-const requestedImages = new Map([[homeCover.file, 1819]]);
-const covers = [
-  homeCover.file,
-  ...clientProjects.map(({ metadata }) => metadata.cover.file),
-];
+const requestedImages = new Map<string, number>();
+const covers = clientProjects.map(({ metadata }) => metadata.cover.file);
 renderToStaticMarkup(
   <VitrineMedia
     resolve={(file, width = 0) => {
@@ -342,7 +345,9 @@ type Page = {
   description: string;
   css: string;
   supplementaryScript?: string;
-  cover?: { file: string; alt: string };
+  cover?:
+    | { file: string; alt: string }
+    | { image: string; width: number; height: number; alt: string };
   structuredData?: object;
   indexable?: boolean;
   content: ReactNode;
@@ -360,7 +365,10 @@ function renderPage({
   content,
 }: Page) {
   const url = baseUrl && path !== '/404.html' ? baseUrl + path : null;
-  const image = origin && cover && origin + imageFor(cover.file).image;
+  const image =
+    origin &&
+    cover &&
+    origin + ('file' in cover ? imageFor(cover.file).image : cover.image);
   return (
     '<!doctype html>\n' +
     renderToStaticMarkup(
@@ -395,6 +403,15 @@ function renderPage({
           {image && cover && (
             <>
               <meta property="og:image" content={image} />
+              {'width' in cover && (
+                <>
+                  <meta property="og:image:width" content={`${cover.width}`} />
+                  <meta
+                    property="og:image:height"
+                    content={`${cover.height}`}
+                  />
+                </>
+              )}
               <meta property="og:image:alt" content={cover.alt} />
               <meta name="twitter:image" content={image} />
             </>
