@@ -899,9 +899,16 @@ a.vitrine-instagram-follow:hover {
   text-decoration-thickness: 2px;
 }
 .vitrine-instagram-feed {
-  width: min(100%, 52.7cqw);
+  container-type: inline-size;
+  width: min(100%, 640px);
   min-width: 0;
-  overflow: hidden;
+}
+.vitrine-instagram-feed iframe {
+  display: block;
+  width: 100%;
+  height: calc(66.67cqw + 224px);
+  border: 0;
+  background: #fff;
 }
 .vitrine-instagram-feed h3 {
   margin: 0 0 clamp(14px, 1.6cqw, 30px);

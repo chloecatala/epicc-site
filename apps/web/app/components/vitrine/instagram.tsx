@@ -1,5 +1,5 @@
 import {
-  elfsightInstagramFeed,
+  instagramEmbedUrl,
   instagramProfileUrl,
 } from '../../content/instagram';
 
@@ -17,10 +17,10 @@ export function Instagram() {
       </h2>
       <div className="vitrine-instagram-feed">
         <h3>Dernières publications</h3>
-        <script src={elfsightInstagramFeed.platformScript} async />
-        <div
-          className={elfsightInstagramFeed.appClassName}
-          data-elfsight-app-lazy=""
+        <iframe
+          src={instagramEmbedUrl}
+          title="Dernières publications Instagram d’EPICC"
+          loading="lazy"
         />
       </div>
     </section>
