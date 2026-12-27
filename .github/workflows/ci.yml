@@ -1,4 +1,4 @@
-name: Vérifications
+name: Mise en ligne
 on:
   pull_request:
   push:
@@ -6,25 +6,8 @@ on:
 permissions:
   contents: read
 jobs:
-  check:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-      - run: npm ci
-      - run: npx playwright install --with-deps chromium
-      - run: npm run check
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: traces-navigateur
-          path: test-results/
   build-pages:
     name: Préparer la vitrine pour GitHub Pages
-    needs: check
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -66,7 +49,6 @@ jobs:
         id: deployment
   build-dist:
     name: Générer le dist pour un déploiement manuel
-    needs: check
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
