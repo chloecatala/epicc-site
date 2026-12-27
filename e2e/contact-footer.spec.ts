@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import {
-  elfsightInstagramFeed,
+  instagramEmbedUrl,
   instagramProfileUrl,
 } from '../apps/web/app/content/instagram';
 import { googlePageUrl } from '../apps/web/app/content/social';
@@ -70,7 +70,7 @@ test('le formulaire garde la saisie et prévient quand l’envoi échoue', async
   await expect(page.getByLabel('Nom', { exact: true })).toHaveValue('Dupont');
 });
 
-test('le bloc Instagram intègre le widget Elfsight et le pied de page mène aux réseaux sociaux', async ({
+test('le bloc Instagram intègre le widget officiel et le pied de page mène aux réseaux sociaux', async ({
   page,
 }) => {
   await page.goto('/');
@@ -78,12 +78,10 @@ test('le bloc Instagram intègre le widget Elfsight et le pied de page mène aux
     page.getByRole('link', { name: 'Suivez-moi sur Instagram' }),
   ).toHaveAttribute('href', instagramProfileUrl);
   const feed = page.locator('.vitrine-instagram-feed');
-  await expect(
-    page.locator(`script[src="${elfsightInstagramFeed.platformScript}"]`),
-  ).toHaveCount(1);
-  await expect(
-    feed.locator(`.${elfsightInstagramFeed.appClassName}`),
-  ).toHaveAttribute('data-elfsight-app-lazy', '');
+  await expect(feed.locator('iframe')).toHaveAttribute(
+    'src',
+    instagramEmbedUrl,
+  );
 
   const socialNetworks = page.getByRole('navigation', {
     name: 'Réseaux sociaux',
