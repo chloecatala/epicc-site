@@ -1,6 +1,6 @@
 import { developerLinkedinUrl } from '../../content/developer';
 import { instagramProfileUrl } from '../../content/instagram';
-import type { SocialLinks } from '../../content/social';
+import { googlePageUrl, type SocialLinks } from '../../content/social';
 import { Artwork } from './artwork';
 import { OptionalLink } from './optional-link';
 
@@ -15,6 +15,7 @@ export function Footer({
     { name: 'Facebook', url: socialLinks.facebook },
     { name: 'Instagram', url: instagramProfileUrl },
     { name: 'LinkedIn', url: socialLinks.linkedin },
+    { name: 'Google', url: googlePageUrl },
   ];
   return (
     <footer className="vitrine-footer">

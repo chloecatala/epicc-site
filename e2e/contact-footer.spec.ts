@@ -3,6 +3,7 @@ import {
   elfsightInstagramFeed,
   instagramProfileUrl,
 } from '../apps/web/app/content/instagram';
+import { googlePageUrl } from '../apps/web/app/content/social';
 
 const web3FormsEndpoint = 'https://api.web3forms.com/submit';
 
@@ -46,6 +47,15 @@ test('le formulaire envoie la demande à Web3Forms et confirme l’envoi', async
   await expect(page.getByLabel('Nom', { exact: true })).toHaveValue('');
 });
 
+test('l’adresse e-mail est écrite au-dessus du formulaire', async ({
+  page,
+}) => {
+  await page.goto('/#contact');
+  await expect(
+    page.getByRole('link', { name: 'contact@epiccommunication.fr' }),
+  ).toHaveAttribute('href', 'mailto:contact@epiccommunication.fr');
+});
+
 test('le formulaire garde la saisie et prévient quand l’envoi échoue', async ({
   page,
 }) => {
@@ -82,6 +92,7 @@ test('le bloc Instagram intègre le widget Elfsight et le pied de page mène aux
     ['Facebook', 'https://facebook.example/epicc'],
     ['Instagram', instagramProfileUrl],
     ['LinkedIn', 'https://linkedin.example/epicc'],
+    ['Google', googlePageUrl],
   ] as const)
     await expect(socialNetworks.getByRole('link', { name })).toHaveAttribute(
       'href',

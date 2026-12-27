@@ -78,6 +78,7 @@ test('le haut reste visible et le détail s’affiche centré en dessous', async
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/#prestations');
   const picker = page.locator('.vitrine-service-picker');
 
@@ -91,3 +92,25 @@ test('le haut reste visible et le détail s’affiche centré en dessous', async
   const sectionCentre = section.x + section.width / 2;
   expect(detail.x + detail.width / 2).toBeCloseTo(sectionCentre, -1);
 });
+
+for (const viewport of [
+  { width: 1440, height: 900 },
+  { width: 390, height: 844 },
+]) {
+  test(`le détail ouvert en bas de l’écran défile jusqu’à être visible à ${viewport.width} px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    await page.goto('/');
+    const toggle = toggleOf(page, 'Lancement de marque');
+    await toggle.evaluate((element) =>
+      scrollTo({
+        top:
+          element.getBoundingClientRect().bottom + scrollY - innerHeight + 20,
+        behavior: 'instant',
+      }),
+    );
+    await toggle.click();
+    await expect(visibleDetails(page)).toBeInViewport({ ratio: 0.99 });
+  });
+}

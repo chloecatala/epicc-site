@@ -16,9 +16,9 @@ export default function UnderConstruction({
         className="under-construction-message"
         file="en-preparation.svg"
         width={433}
-        height={191}
+        height={192}
         sizes="(width < 700px) 80vw, 433px"
-        alt="Patiente, EPICC mijote cette page."
+        alt="Patience, EPICC mijote cette page."
         eager
       />
     </main>

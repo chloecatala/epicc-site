@@ -102,6 +102,14 @@ const showOnlyExpertise = (selected: HTMLButtonElement) => {
     );
     if (detail) detail.hidden = !isSelected;
   });
+  if (!shouldOpen) return;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document
+    .getElementById(selected.getAttribute('aria-controls') ?? '')
+    ?.scrollIntoView({
+      behavior: reducedMotion ? 'instant' : 'smooth',
+      block: 'nearest',
+    });
 };
 
 expertiseToggles.forEach((toggle) =>
