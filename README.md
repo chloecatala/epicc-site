@@ -12,10 +12,6 @@ L’aperçu écoute sur <http://localhost:3100>. Utilisez `PORT` si nécessaire.
 
 Le dossier **`dist/site`** suffit pour publier le site sur un hébergement statique. Configurez l’hébergement pour servir `index.html` dans les dossiers et utiliser `404.html` pour les pages inconnues. Le Dockerfile fournit aussi un serveur de fichiers sans dépendance applicative.
 
-## Hébergement IONOS
-
-Le build copie `apps/web/public/.htaccess` dans `dist/site`. Ce fichier redirige HTTP et `www` vers `https://epiccommunication.fr`, déclare `404.html` comme page d'erreur, désactive le listage des dossiers et met en cache un an les fichiers de `assets/`. Activez le certificat SSL du domaine dans IONOS, puis envoyez tout le contenu de `dist/site`, fichiers cachés compris (`.htaccess`), à la racine de l'hébergement. Générez ce dossier avec `PUBLIC_SITE_URL=https://epiccommunication.fr/` ; en CI, définissez la variable Actions `PUBLIC_SITE_URL` à cette valeur.
-
 ## GitHub Pages
 
 Dans les paramètres du dépôt, sélectionnez **Pages → Build and deployment → Source → GitHub Actions**. Le workflow génère `dist/site`, y compris sur les pull requests. Un push sur `main` déclenche ensuite la publication sur <https://epiccommunication.fr/>. La variable Actions `PUBLIC_SITE_URL` doit valoir `https://epiccommunication.fr/` : sans elle, le build utilise l’adresse fournie par GitHub Pages. Les variables Actions `VITRINE_FACEBOOK_URL` et `VITRINE_LINKEDIN_URL` complètent les liens du pied de page.
