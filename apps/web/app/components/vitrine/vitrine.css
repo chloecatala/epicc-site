@@ -970,13 +970,17 @@ a.vitrine-instagram-follow:hover {
   object-fit: cover;
 }
 .vitrine-footer-credits {
-  display: grid;
-  justify-items: center;
-  gap: 0.6em;
+  position: absolute;
+  inset-inline: 6.4% 1.4cqw;
+  inset-block-end: 1.2cqw;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
   font-size: clamp(11px, 0.9cqw, 17px);
 }
 .vitrine-footer-credits p {
   margin: 0;
+  font-size: clamp(9px, 0.62cqw, 12px);
 }
 .vitrine-footer a:hover {
   text-decoration: underline;
@@ -1374,7 +1378,7 @@ a.vitrine-instagram-follow:hover {
   }
   .vitrine-footer-content {
     gap: 24px;
-    padding-block: 44px 40px;
+    padding-block: 44px 12px;
     padding-inline: 5%;
   }
   .vitrine .vitrine-footer-logo img {
@@ -1395,8 +1399,9 @@ a.vitrine-instagram-follow:hover {
     padding-block: 12px;
   }
   .vitrine-footer-credits {
+    position: static;
+    justify-self: stretch;
     font-size: 12px;
-    gap: 0;
   }
 }
 .vitrine-manifesto-definition > span {
