@@ -29,7 +29,7 @@ export const legalSections: readonly LegalSection[] = [
   {
     title: 'Hébergement',
     paragraphs: [
-      'Le site est hébergé par IONOS SARL, 7 place de la Gare, 57200 Sarreguemines, France.',
+      'Le site est hébergé par GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.',
     ],
   },
   {
