@@ -2,7 +2,7 @@ import { Artwork } from './artwork';
 import { VitrineFilm } from './film';
 
 const web3FormsEndpoint = 'https://api.web3forms.com/submit';
-const web3FormsAccessKey = 'f94cbe2e-6201-430c-976e-d3d2048deb85';
+const web3FormsAccessKey = '0943cd4a-17bd-4bc8-be2f-f98c08cb698c';
 
 type ContactFieldProps = {
   name: string;
