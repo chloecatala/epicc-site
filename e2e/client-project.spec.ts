@@ -429,7 +429,7 @@ test.describe('pages en préparation', () => {
       await page.goto(route);
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(name);
       const message = page.getByRole('img', {
-        name: 'Patiente, EPICC mijote cette page.',
+        name: 'Patience, EPICC mijote cette page.',
       });
       await expect(message).toBeVisible();
       expect(
