@@ -13,8 +13,8 @@ export function Manifesto() {
           {[
             'Épicc, pour épicurien.',
             'Épicc, pour épique.',
-            'CC, pour Chloé Catala',
             'CC, pour conseil et communication',
+            'CC, pour Chloé Catala',
           ].map((phrase) => (
             <span key={phrase}>
               {phrase}
@@ -37,6 +37,11 @@ export function Manifesto() {
             <br />
             Faire ressortir le beau, le bon, le bien de chaque projet que
             j’accompagne.
+          </span>
+          <span className="vitrine-manifesto-services">
+            Stratégie de communication, photos, vidéos, accompagnement en social
+            media, pilotage de vos événements, Épicc vous aide à vous rendre
+            mémorable.
           </span>
         </p>
       </div>

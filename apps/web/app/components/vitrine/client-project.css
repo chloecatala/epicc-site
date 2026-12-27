@@ -66,9 +66,13 @@
   font-size: clamp(12px, 1.25cqw, 24px);
   line-height: 1.25;
   letter-spacing: -0.06em;
+  text-transform: uppercase;
 }
 
 .project-nav ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
   gap: 8px clamp(12px, 4cqw, 76px);
 }
 

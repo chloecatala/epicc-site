@@ -2,10 +2,13 @@ import { Artwork } from './artwork';
 
 const chapters = [
   'D’abord, j’ai commencé mon parcours en cabinet de conseil en stratégie\n\nDévelopper des méthodologies projet et d’analyse, se confronter à des contextes clients divers…',
-  'Pendant le Covid, j’ai été approchée par chez Metro\nOn se rapproche de la restauration tout doucement…\nJ’ai continué quelques années en stratégie, puis en commerce, au contact direct des restaurateurs.\nJ’ai rencontré des chefs, et j’ai commencé à développer mon réseau.',
-  'La volonté d’entreprendre et de mettre les pieds dans la restauration s’est fait ressentir à mes 27 ans, après un tour du monde à la recherche des concepts et des tendances culinaires.',
-  'Enfin, je me suis lancée dans la restauration: ouverture et direction de restaurants en tant que directrice, responsable de la communication et de l’événementiel.',
+  'Pendant le Covid, j’ai été approchée par Metro\nOn se rapproche de la restauration tout doucement…\nJ’ai continué quelques années en stratégie, puis en commerce, au contact direct des restaurateurs.\nJ’ai rencontré des chefs, et j’ai commencé à développer mon réseau.',
+  'La volonté d’entreprendre et de mettre les pieds dans la restauration s’est fait ressentir à 27 ans, après un tour du monde à la recherche des concepts et des tendances culinaires.',
+  'Alors, je me suis lancée dans la restauration. Ouverture et direction de restaurants en tant que directrice, responsable de la communication et de l’événementiel.',
 ];
+
+const latestChapter =
+  'En 2025, c’est le grand saut : j’ai décidé de me lancer à mon compte pour accompagner des projets food et d’autres marques dans leur communication.';
 
 export function Biography() {
   return (
@@ -82,6 +85,7 @@ export function Biography() {
             <p key={chapter}>{chapter}</p>
           ))}
         </div>
+        <p className="vitrine-latest-chapter">{latestChapter}</p>
       </div>
     </section>
   );

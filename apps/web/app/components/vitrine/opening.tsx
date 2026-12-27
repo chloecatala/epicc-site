@@ -12,7 +12,7 @@ export function Opening({
       <div className="vitrine-cover">
         <VitrineFilm
           source={film}
-          file="OpeningSignature.png"
+          file="signature-affiche.webp"
           width={1819}
           height={1019}
           alt="Chloé signe la vitrine d’un restaurant."
@@ -24,7 +24,7 @@ export function Opening({
         {mobileFilm && (
           <VitrineFilm
             source={mobileFilm}
-            file="OpeningSignature.png"
+            file="signature-affiche-mobile.webp"
             width={1080}
             height={1920}
             alt="Chloé signe la vitrine d’un restaurant."

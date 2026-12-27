@@ -1,6 +1,7 @@
 import { Artwork } from './artwork';
 import { VitrineFilm } from './film';
 
+const contactEmail = 'contact@epiccommunication.fr';
 const web3FormsEndpoint = 'https://api.web3forms.com/submit';
 const web3FormsAccessKey = '0943cd4a-17bd-4bc8-be2f-f98c08cb698c';
 
@@ -62,6 +63,9 @@ export function Contact({ film }: { film: string }) {
             alt="On en discute ?"
           />
         </header>
+        <p className="vitrine-contact-email">
+          <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+        </p>
         <form
           className="vitrine-contact-form"
           action={web3FormsEndpoint}

@@ -268,6 +268,7 @@ body:has(.vitrine) {
   display: none;
 }
 .vitrine-service-detail {
+  scroll-margin-block: 24px;
   container-type: inline-size;
   width: min(62cqw, 100%);
   margin: 3cqw auto 0;
@@ -372,6 +373,11 @@ body:has(.vitrine) {
   max-width: 24.4em;
   font-size: var(--vitrine-copy);
 }
+.vitrine .vitrine-latest-chapter {
+  grid-column: 1 / -1;
+  margin: calc(var(--bio-unit) * 2.52) 0 0;
+  font-size: var(--vitrine-copy);
+}
 .vitrine-childhood {
   position: relative;
   width: calc(var(--bio-unit) * 41.22);
@@ -445,6 +451,10 @@ body:has(.vitrine) {
 .vitrine-manifesto-purpose {
   display: block;
   font-weight: 400;
+}
+.vitrine-manifesto-services {
+  display: block;
+  margin-top: 1em;
 }
 .vitrine-manifesto-definition {
   position: absolute;
@@ -767,6 +777,16 @@ body:has(.vitrine) {
 }
 .vitrine img.vitrine-contact-invitation {
   width: 21.5%;
+}
+.vitrine .vitrine-contact-email {
+  margin: 1.2em 0 0;
+  font-size: clamp(14px, 1.04cqw, 20px);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.vitrine-contact-email a {
+  text-decoration: underline 1px;
+  text-underline-offset: 0.25em;
 }
 .vitrine-contact-form {
   display: grid;
@@ -1196,6 +1216,9 @@ a.vitrine-instagram-follow:hover {
     max-width: none;
     font-size: var(--vitrine-copy);
   }
+  .vitrine .vitrine-latest-chapter {
+    margin: 0;
+  }
   .vitrine-manifesto {
     margin: var(--vitrine-section-gap) 10% 0;
   }
@@ -1351,7 +1374,13 @@ a.vitrine-instagram-follow:hover {
     width: 120px;
   }
   .vitrine-footer-social ul {
-    font-size: 15px;
+    font-size: clamp(11px, 3.4cqw, 15px);
+  }
+  .vitrine-footer-social li {
+    white-space: nowrap;
+  }
+  .vitrine-footer-social li + li::before {
+    margin-inline: 0.6em;
   }
   .vitrine-footer-social a,
   .vitrine-footer-credits a {
