@@ -24,7 +24,7 @@ export const legalSections: readonly LegalSection[] = [
   },
   {
     title: 'Conception du site',
-    paragraphs: ['Site conçu et développé par Nicolas Marin.'],
+    paragraphs: ['Site imaginé par epicc et développé par Nicolas Marin.'],
   },
   {
     title: 'Hébergement',
