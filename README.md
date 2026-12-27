@@ -18,7 +18,7 @@ Le build copie `apps/web/public/.htaccess` dans `dist/site`. Ce fichier redirige
 
 ## GitHub Pages
 
-Dans les paramètres du dépôt, sélectionnez **Pages → Build and deployment → Source → GitHub Actions**. Le workflow génère `dist/site` après les vérifications, y compris sur les pull requests. Un push sur `main` déclenche ensuite la publication à l’adresse fournie par GitHub Pages, par défaut <https://m4riin.github.io/epicc/>. Si le domaine `epiccommunication.fr` pointe vers GitHub Pages (redirection ou domaine personnalisé), définissez la variable Actions `PUBLIC_SITE_URL` à `https://epiccommunication.fr/` : sans elle, le build utilise `https://m4riin.github.io/epicc/` et les assets sont cherchés sous `/epicc/assets/`, introuvables sur le domaine. Les variables Actions `VITRINE_FACEBOOK_URL` et `VITRINE_LINKEDIN_URL` complètent les liens du pied de page.
+Dans les paramètres du dépôt, sélectionnez **Pages → Build and deployment → Source → GitHub Actions**. Le workflow génère `dist/site`, y compris sur les pull requests. Un push sur `main` déclenche ensuite la publication sur <https://epiccommunication.fr/>. La variable Actions `PUBLIC_SITE_URL` doit valoir `https://epiccommunication.fr/` : sans elle, le build utilise l’adresse fournie par GitHub Pages. Les variables Actions `VITRINE_FACEBOOK_URL` et `VITRINE_LINKEDIN_URL` complètent les liens du pied de page.
 
 Chaque push sur `main` génère aussi l’artefact **`site`** (dossier `dist/site`, site statique seul, conservé 90 jours), à télécharger depuis l’onglet Actions du run pour un déploiement manuel. Pour y fixer l’adresse publique du site, définissez la variable Actions `PUBLIC_SITE_URL`.
 
@@ -26,7 +26,7 @@ Chaque push sur `main` génère aussi l’artefact **`site`** (dossier `dist/sit
 
 Les variables publiques suivantes peuvent être fournies **au moment du build**.
 
-- `PUBLIC_SITE_URL` définit l’adresse publique du site, avec son éventuel chemin de publication, par exemple `https://m4riin.github.io/epicc/`. Elle sert aux liens internes, aux URL canoniques, au partage social, aux données structurées et au sitemap. Sans adresse publique, les liens partent de la racine et le build omet les références absolues et le sitemap.
+- `PUBLIC_SITE_URL` définit l’adresse publique du site, avec son éventuel chemin de publication, par exemple `https://epiccommunication.fr/`. Elle sert aux liens internes, aux URL canoniques, au partage social, aux données structurées et au sitemap. Sans adresse publique, les liens partent de la racine et le build omet les références absolues et le sitemap.
 - `VITRINE_SIGNATURE_VIDEO_URL` et `VITRINE_PORTRAIT_VIDEO_URL` acceptent les URL HTTPS directes des deux vidéos. La vidéo de signature de l’accueil est embarquée dans le dépôt (`apps/web/public/videos`), avec une version 9:16 affichée sur mobile (jusqu’à 900 px) et sert de source par défaut ; l’URL la remplace. La vidéo de portrait utilise la couverture de la maquette quand son URL est absente.
 - `VITRINE_FACEBOOK_URL` et `VITRINE_LINKEDIN_URL` acceptent les URL HTTPS des pages Facebook et LinkedIn. Sans elles, les pages `epicc-communication` par défaut sont utilisées. Le compte Instagram (`epicc.communication`) est défini dans `apps/web/app/content/instagram.ts`.
 - Les dernières publications Instagram s’affichent avec l’intégration officielle du profil Instagram (iframe), dont l’adresse est déclarée dans `apps/web/app/content/instagram.ts`.
