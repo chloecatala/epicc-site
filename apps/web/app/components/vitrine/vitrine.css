@@ -927,14 +927,14 @@ a.vitrine-instagram-follow:hover {
   display: flex;
 }
 .vitrine-footer-content {
+  --vitrine-footer-margin: clamp(22px, 2.4cqw, 46px);
   position: relative;
   flex: 1;
-  display: grid;
-  justify-items: center;
-  align-content: center;
-  gap: clamp(20px, 2cqw, 36px);
-  padding: clamp(40px, 4.4cqw, 84px) 6.4%;
-  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(28px, 2.4cqw, 46px);
+  padding: var(--vitrine-footer-margin);
   font:
     400 clamp(14px, 1.18cqw, 23px) / 1.3 'Abhaya Libre',
     serif;
@@ -942,6 +942,13 @@ a.vitrine-instagram-follow:hover {
 }
 .vitrine .vitrine-footer-logo img {
   width: clamp(64px, 5.6cqw, 108px);
+}
+.vitrine-footer-social {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  translate: -50% -50%;
+  white-space: nowrap;
 }
 .vitrine-footer-social ul {
   display: flex;
@@ -957,11 +964,8 @@ a.vitrine-instagram-follow:hover {
   font-size: 0.75em;
 }
 .vitrine-footer-logo {
-  position: absolute;
-  inset-block: 0;
-  inset-inline-start: 6.4%;
+  align-self: flex-start;
   display: flex;
-  align-items: center;
 }
 .vitrine .vitrine-footer-visual {
   flex: 0 0 31cqw;
@@ -970,17 +974,23 @@ a.vitrine-instagram-follow:hover {
   object-fit: cover;
 }
 .vitrine-footer-credits {
-  position: absolute;
-  inset-inline: 6.4% 1.4cqw;
-  inset-block-end: 1.2cqw;
   display: flex;
-  align-items: baseline;
+  align-items: flex-end;
   justify-content: space-between;
+  gap: 12px;
   font-size: clamp(11px, 0.9cqw, 17px);
+}
+.vitrine-footer-credits > * {
+  text-box: trim-both cap alphabetic;
+}
+.vitrine-footer-credits > a {
+  display: block;
 }
 .vitrine-footer-credits p {
   margin: 0;
-  font-size: clamp(9px, 0.62cqw, 12px);
+  font-size: clamp(10.5px, 0.8cqw, 15px);
+  line-height: 1.5;
+  text-align: end;
 }
 .vitrine-footer a:hover {
   text-decoration: underline;
@@ -1369,7 +1379,11 @@ a.vitrine-instagram-follow:hover {
     flex-direction: column;
   }
   .vitrine-footer-logo {
+    align-self: center;
+  }
+  .vitrine-footer-social {
     position: static;
+    translate: none;
   }
   .vitrine .vitrine-footer-visual {
     flex-basis: auto;
@@ -1377,9 +1391,11 @@ a.vitrine-instagram-follow:hover {
     height: 140px;
   }
   .vitrine-footer-content {
+    --vitrine-footer-margin: 20px;
+    box-sizing: border-box;
+    width: 100%;
     gap: 24px;
-    padding-block: 44px 12px;
-    padding-inline: 5%;
+    padding-block-start: 44px;
   }
   .vitrine .vitrine-footer-logo img {
     width: 120px;
@@ -1393,15 +1409,15 @@ a.vitrine-instagram-follow:hover {
   .vitrine-footer-social li + li::before {
     margin-inline: 0.6em;
   }
-  .vitrine-footer-social a,
-  .vitrine-footer-credits a {
+  .vitrine-footer-social a {
     display: inline-block;
     padding-block: 12px;
   }
   .vitrine-footer-credits {
-    position: static;
-    justify-self: stretch;
-    font-size: 12px;
+    font-size: 11px;
+  }
+  .vitrine-footer-credits p {
+    font-size: 10px;
   }
 }
 .vitrine-manifesto-definition > span {

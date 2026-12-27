@@ -44,7 +44,9 @@ export function Footer({
         <div className="vitrine-footer-credits">
           <a href={legalNoticePath}>Mentions légales</a>
           <p>
-            Site par{' '}
+            Site par epicc
+            <br />
+            Développé par{' '}
             <a
               href={developerLinkedinUrl}
               target="_blank"
