@@ -28,7 +28,6 @@ type ProjectPhoto = {
 
 type ProjectCaption = {
   lettering: string;
-  letteringShift: number;
   width: number;
   height: number;
   service: string;
@@ -53,7 +52,6 @@ export const projects: Project[] = [
     page: amafolia,
     caption: {
       lettering: 'CaptureDecran20261029A15334241.png',
-      letteringShift: -24,
       width: 194,
       height: 73,
       service: 'Restructuration',
@@ -85,7 +83,6 @@ export const projects: Project[] = [
     page: viandesDesSommets,
     caption: {
       lettering: 'viandes-lettrage.webp',
-      letteringShift: 28,
       width: 220,
       height: 116,
       service: 'Lancement de marque',
@@ -117,7 +114,6 @@ export const projects: Project[] = [
     page: origin,
     caption: {
       lettering: 'IllustrationSansTitre491.png',
-      letteringShift: -12,
       width: 176,
       height: 98,
       service: 'Lancement de marque',
@@ -149,9 +145,8 @@ export const projects: Project[] = [
     page: clubDesBiches,
     caption: {
       lettering: 'club-des-biches-lettrage.webp',
-      letteringShift: 36,
       width: 330,
-      height: 97,
+      height: 158,
       service: 'Événementiel · Réseaux sociaux',
       date: 'Décembre 2025',
       top: 96,
@@ -180,7 +175,6 @@ export const projects: Project[] = [
     page: gascons,
     caption: {
       lettering: 'gascons-lettrage.webp',
-      letteringShift: -32,
       width: 180,
       height: 64,
       service: 'Lancement de marque',
@@ -212,7 +206,6 @@ export const projects: Project[] = [
     page: troisSoeurs,
     caption: {
       lettering: 'trois-soeurs-lettrage.webp',
-      letteringShift: 16,
       width: 280,
       height: 153,
       service: 'Réseaux sociaux',
@@ -243,7 +236,6 @@ export const projects: Project[] = [
     page: leConseil,
     caption: {
       lettering: 'CaptureDecran20261029A1533426.png',
-      letteringShift: -20,
       width: 216,
       height: 62,
       service: 'Graphisme',
@@ -274,7 +266,6 @@ export const projects: Project[] = [
     page: deuxMain,
     caption: {
       lettering: 'CaptureDecran20261029A15334261.png',
-      letteringShift: 32,
       width: 181,
       height: 60,
       service: 'Restructuration',
@@ -305,7 +296,6 @@ export const projects: Project[] = [
     page: leCarreVert,
     caption: {
       lettering: 'CaptureDecran20261029A15334271.png',
-      letteringShift: -8,
       width: 280,
       height: 81,
       service: 'Restructuration',
@@ -336,7 +326,6 @@ export const projects: Project[] = [
     page: allegria,
     caption: {
       lettering: 'allegria-lettrage.webp',
-      letteringShift: 24,
       width: 228,
       height: 96,
       service: 'Restructuration',
@@ -366,9 +355,8 @@ export const projects: Project[] = [
     page: fitnessByLeslie,
     caption: {
       lettering: 'fitness-lettrage.webp',
-      letteringShift: -36,
       width: 160,
-      height: 68,
+      height: 77,
       service: 'Lancement de marque',
       date: 'Décembre 2025',
       top: 350,
@@ -397,7 +385,6 @@ export const projects: Project[] = [
     page: laGrinta,
     caption: {
       lettering: 'CaptureDecran20261029A153342101.png',
-      letteringShift: 12,
       width: 279,
       height: 95,
       service: 'Lancement de marque',
@@ -428,7 +415,6 @@ export const projects: Project[] = [
     page: casamatta,
     caption: {
       lettering: 'IllustrationSansTitre521.png',
-      letteringShift: -16,
       width: 267,
       height: 75,
       service: 'Lancement de marque',
@@ -460,8 +446,7 @@ export const projects: Project[] = [
     page: ecluseDouze,
     caption: {
       lettering: 'ecluse-douze-lettrage.webp',
-      letteringShift: 20,
-      width: 206,
+      width: 412,
       height: 90,
       service: 'Réseaux sociaux',
       date: 'Novembre 2025',

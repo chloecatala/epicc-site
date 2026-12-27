@@ -61,7 +61,7 @@
 .project-nav {
   font-family: 'Abhaya Libre', serif;
   justify-content: space-between;
-  gap: 12px 24px;
+  gap: 6px 4px;
   font-weight: 700;
   font-size: clamp(12px, 1.25cqw, 24px);
   line-height: 1.25;
@@ -73,7 +73,14 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  gap: 8px clamp(12px, 4cqw, 76px);
+  gap: 6px clamp(4px, 1.5cqw, 28px);
+}
+
+.project-nav a {
+  display: block;
+  padding: 0.5em clamp(4px, 0.8cqw, 14px);
+  border: 1px solid;
+  background: #fff;
 }
 
 .project-nav a:hover {

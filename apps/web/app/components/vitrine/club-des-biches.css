@@ -30,6 +30,10 @@
   text-shadow: 0 1px 12px rgb(0 0 0 / 0.45);
 }
 
+.biches-intro .project-nav a {
+  background: none;
+}
+
 .biches .biches-cover {
   display: block;
   width: 100%;
