@@ -258,11 +258,11 @@ const icon = await writeAsset(
   'png',
   await readFile(join(publicFiles, 'images/vitrine/epicc-icone.png')),
 );
-const requestedImages = new Map<string, number>();
 const homeCover = {
   file: 'OpeningSignature.png',
   alt: 'Chloé signe la vitrine d’un restaurant.',
 };
+const requestedImages = new Map([[homeCover.file, 1819]]);
 const covers = [
   homeCover.file,
   ...clientProjects.map(({ metadata }) => metadata.cover.file),
