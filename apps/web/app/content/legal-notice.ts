@@ -43,7 +43,7 @@ export const legalSections: readonly LegalSection[] = [
     title: 'Données personnelles',
     paragraphs: [
       'Les informations saisies dans le formulaire de contact (nom, prénom, adresse e-mail et message) servent uniquement à répondre à votre demande. Elles sont transmises par le service Web3Forms et ne sont ni vendues ni cédées.',
-      'Le flux des publications Instagram est fourni par le service Elfsight, qui peut déposer des cookies ou traceurs depuis votre navigateur.',
+      'Le flux des publications Instagram est fourni par Instagram (Meta), qui peut déposer des cookies ou traceurs depuis votre navigateur.',
       'Conformément au RGPD, vous disposez d’un droit d’accès, de rectification et de suppression de vos données : écrivez à contact@epiccommunication.fr.',
     ],
   },
