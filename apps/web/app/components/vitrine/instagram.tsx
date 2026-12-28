@@ -1,3 +1,4 @@
+import { googleAnalyticsId } from '../../content/audience';
 import {
   instagramEmbedUrl,
   instagramProfileUrl,
@@ -17,11 +18,26 @@ export function Instagram() {
       </h2>
       <div className="vitrine-instagram-feed">
         <h3>Dernières publications</h3>
-        <iframe
-          src={instagramEmbedUrl}
-          title="Dernières publications Instagram d’EPICC"
-          loading="lazy"
-        />
+        {googleAnalyticsId ? (
+          <div
+            className="vitrine-instagram-consent"
+            data-consent-media={instagramEmbedUrl}
+          >
+            <p>
+              Le flux des publications est fourni par Instagram et n’est affiché
+              qu’avec votre accord.
+            </p>
+            <button type="button" data-consent-settings hidden>
+              Choisir mes cookies
+            </button>
+          </div>
+        ) : (
+          <iframe
+            src={instagramEmbedUrl}
+            title="Dernières publications Instagram d’EPICC"
+            loading="lazy"
+          />
+        )}
       </div>
     </section>
   );

@@ -17,12 +17,16 @@ import { SiteMenu } from '../apps/web/app/components/vitrine/site-menu';
 import Home from '../apps/web/app/routes/home';
 import { instagramProfileUrl } from '../apps/web/app/content/instagram';
 import { defaultSocialLinks } from '../apps/web/app/content/social';
+import { ConsentBanner } from '../apps/web/app/components/vitrine/consent-banner';
 import LegalNotice from '../apps/web/app/routes/legal-notice';
 import Origin from '../apps/web/app/routes/origin';
 import UnderConstruction from '../apps/web/app/routes/under-construction';
 import TroisSoeurs from '../apps/web/app/routes/trois-soeurs';
 import ViandesDesSommets from '../apps/web/app/routes/viandes-des-sommets';
-import { goatCounterCode } from '../apps/web/app/content/audience';
+import {
+  goatCounterCode,
+  googleAnalyticsId,
+} from '../apps/web/app/content/audience';
 import {
   legalNoticeDescription,
   legalNoticePath,
@@ -84,7 +88,7 @@ async function bundledVideo(name: string) {
 async function stylesheet(name: string, specific: string) {
   const result = await build({
     stdin: {
-      contents: `@import './styles.css'; @import './components/vitrine/${specific}.css';`,
+      contents: `@import './styles.css'; @import './components/vitrine/consent.css'; @import './components/vitrine/${specific}.css';`,
       loader: 'css',
       resolveDir: join(root, 'apps/web/app'),
     },
@@ -235,12 +239,13 @@ const underConstructionPages = underConstructionProjects.map((metadata) => ({
   metadata,
   content: <UnderConstruction homePath={homePath} name={metadata.name} />,
 }));
-const [homeCss, projectCss, legalNoticeCss, script, filmScript] =
+const [homeCss, projectCss, legalNoticeCss, script, consentScript, filmScript] =
   await Promise.all([
     stylesheet('accueil', 'vitrine'),
     stylesheet('projet', 'client-project'),
     stylesheet('mentions-legales', 'legal-notice'),
     browserScript('vitrine', 'enhancements.ts'),
+    googleAnalyticsId ? browserScript('consentement', 'consent.ts') : undefined,
     films.signature || films.portrait
       ? browserScript('films', 'vitrine-films.ts')
       : undefined,
@@ -440,6 +445,7 @@ function renderPage({
           <link rel="icon" href={icon} type="image/png" sizes="64x64" />
           <link rel="stylesheet" href={css} />
           <script type="module" src={script} />
+          {consentScript && <script type="module" src={consentScript} />}
           {supplementaryScript && (
             <script type="module" src={supplementaryScript} />
           )}
@@ -461,6 +467,9 @@ function renderPage({
             legalNoticePath={basePath + legalNoticePath}
           />
           <VitrineMedia resolve={imageFor}>{content}</VitrineMedia>
+          {consentScript && (
+            <ConsentBanner legalNoticePath={basePath + legalNoticePath} />
+          )}
           <img
             className="epicc-pointer-logo"
             src={icon}

@@ -3,6 +3,7 @@ import { developerLinkedinUrl } from '../../content/developer';
 import { instagramProfileUrl } from '../../content/instagram';
 import { googlePageUrl, type SocialLinks } from '../../content/social';
 import { Artwork } from './artwork';
+import { ConsentSettingsButton } from './consent-settings-button';
 import { OptionalLink } from './optional-link';
 
 const sections = [
@@ -67,6 +68,7 @@ export function Footer({
         </div>
         <div className="vitrine-footer-credits">
           <a href={legalNoticePath}>Mentions légales</a>
+          <ConsentSettingsButton />
           <p>
             Imaginé par epicc
             <br />
