@@ -53,7 +53,7 @@ export const legalSections: readonly LegalSection[] = [
           ]),
       ...(goatCounterCode
         ? [
-            'La fréquentation du site est mesurée avec GoatCounter, sans cookie. Les statistiques sont anonymes : pages vues, site de provenance, pays, langue, navigateur et taille d’écran. L’adresse IP n’est pas conservée.',
+            'La fréquentation du site est mesurée avec GoatCounter, sans cookie. Les statistiques sont anonymes : pages vues, site de provenance, pays, navigateur et taille d’écran. L’adresse IP n’est pas conservée.',
           ]
         : []),
       'Conformément au RGPD, vous disposez d’un droit d’accès, de rectification et de suppression de vos données : écrivez à contact@epiccommunication.fr.',
