@@ -1,3 +1,5 @@
+@import './components/vitrine/site-menu.css';
+
 @font-face {
   font-family: Caveat;
   src: url('../fonts/caveat.woff2') format('woff2');

@@ -1,9 +1,6 @@
 import { Artwork } from '../components/vitrine/artwork';
 import { ClientProjectFooter } from '../components/vitrine/client-project-footer';
-import {
-  ClientProjectMenu,
-  ClientProjectNav,
-} from '../components/vitrine/client-project-nav';
+import { ClientProjectNav } from '../components/vitrine/client-project-nav';
 import { troisSoeurs } from '../site';
 
 export type TroisSoeursVideos = {
@@ -51,7 +48,6 @@ export default function TroisSoeurs({
 }) {
   return (
     <main id="contenu" className="client-project soeurs">
-      <ClientProjectMenu homePath={homePath} />
       <article aria-labelledby="soeurs-title">
         <header className="soeurs-intro">
           <ClientProjectNav homePath={homePath} />

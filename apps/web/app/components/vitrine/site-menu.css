@@ -1,0 +1,137 @@
+@font-face {
+  font-family: 'Abhaya Libre';
+  src: url('../fonts/abhaya-libre-bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* menu-tone.ts passe le burger en noir ou en blanc selon ce qui est dessous ;
+   sans JavaScript, il inverse les couleurs. */
+.site-menu {
+  position: fixed;
+  top: max(8px, calc(2.4vw - 7px));
+  left: clamp(20px, 2.24vw, 43px);
+  z-index: 1001;
+  color: #fff;
+  font:
+    700 16px / 1.2 'Abhaya Libre',
+    serif;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  mix-blend-mode: difference;
+}
+.site-menu[data-tone] {
+  color: #000;
+  mix-blend-mode: normal;
+}
+.site-menu[data-tone='light'] {
+  color: #fff;
+}
+.site-menu:has([open]) {
+  mix-blend-mode: normal;
+}
+.site-menu:not([data-tone]) [open] summary {
+  background: #fff;
+  color: #000;
+}
+.site-menu summary {
+  display: flex;
+  align-items: center;
+  width: 44px;
+  height: 44px;
+  list-style: none;
+  cursor: pointer;
+}
+.site-menu summary::-webkit-details-marker {
+  display: none;
+}
+.site-menu-burger,
+.site-menu-burger::before,
+.site-menu-burger::after {
+  width: 30px;
+  height: 2px;
+  background: currentColor;
+  transition:
+    transform 0.2s,
+    background-color 0.2s;
+}
+.site-menu-burger {
+  position: relative;
+}
+.site-menu-burger::before,
+.site-menu-burger::after {
+  content: '';
+  position: absolute;
+  left: 0;
+}
+.site-menu-burger::before {
+  top: -8px;
+}
+.site-menu-burger::after {
+  top: 8px;
+}
+.site-menu [open] .site-menu-burger {
+  background: transparent;
+}
+.site-menu [open] .site-menu-burger::before {
+  transform: translateY(8px) rotate(45deg);
+}
+.site-menu [open] .site-menu-burger::after {
+  transform: translateY(-8px) rotate(-45deg);
+}
+.site-menu-panel {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  display: flex;
+  gap: 56px;
+  width: max-content;
+  max-height: calc(100svh - 90px);
+  padding: 20px 28px;
+  overflow-y: auto;
+  border: 1px solid;
+  background: #fff;
+  color: #000;
+}
+.site-menu-panel ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.site-menu-clients {
+  columns: 2;
+  column-gap: 40px;
+}
+.site-menu-panel li {
+  break-inside: avoid;
+}
+.site-menu-panel a {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+}
+.site-menu-panel a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (width <= 900px) {
+  .site-menu-panel {
+    left: -20px;
+    display: block;
+    width: 100vw;
+    max-height: calc(100svh - 56px);
+    padding: 12px 20px 24px;
+    border-width: 1px 0;
+  }
+  .site-menu-clients {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid;
+    column-gap: 16px;
+  }
+  .site-menu-panel a {
+    min-height: 44px;
+  }
+}

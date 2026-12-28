@@ -13,6 +13,7 @@ import {
 import Amafolia from '../apps/web/app/routes/amafolia';
 import ClubDesBiches from '../apps/web/app/routes/club-des-biches';
 import Gascons, { type GasconsCapsules } from '../apps/web/app/routes/gascons';
+import { SiteMenu } from '../apps/web/app/components/vitrine/site-menu';
 import Home from '../apps/web/app/routes/home';
 import { instagramProfileUrl } from '../apps/web/app/content/instagram';
 import { defaultSocialLinks } from '../apps/web/app/content/social';
@@ -446,6 +447,11 @@ function renderPage({
           <a className="skip-link" href="#contenu">
             Aller au contenu
           </a>
+          <SiteMenu
+            basePath={basePath}
+            homePath={homePath}
+            legalNoticePath={basePath + legalNoticePath}
+          />
           <VitrineMedia resolve={imageFor}>{content}</VitrineMedia>
           <img
             className="epicc-pointer-logo"

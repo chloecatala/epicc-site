@@ -1,8 +1,5 @@
 import { Artwork } from '../components/vitrine/artwork';
-import {
-  ClientProjectMenu,
-  ClientProjectNav,
-} from '../components/vitrine/client-project-nav';
+import { ClientProjectNav } from '../components/vitrine/client-project-nav';
 
 export default function UnderConstruction({
   homePath,
@@ -13,7 +10,6 @@ export default function UnderConstruction({
 }) {
   return (
     <main id="contenu" className="client-project under-construction">
-      <ClientProjectMenu homePath={homePath} />
       <ClientProjectNav homePath={homePath} />
       <h1 className="project-sr-only">{name}</h1>
       <Artwork

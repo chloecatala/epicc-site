@@ -1,9 +1,6 @@
 import { Artwork } from '../components/vitrine/artwork';
 import { ClientProjectFooter } from '../components/vitrine/client-project-footer';
-import {
-  ClientProjectMenu,
-  ClientProjectNav,
-} from '../components/vitrine/client-project-nav';
+import { ClientProjectNav } from '../components/vitrine/client-project-nav';
 import { viandesDesSommets } from '../site';
 
 const missions = [
@@ -58,7 +55,6 @@ function ReportageRow({ photos }: { photos: (typeof reportageRows)[number] }) {
 export default function ViandesDesSommets({ homePath }: { homePath: string }) {
   return (
     <main id="contenu" className="client-project viandes-des-sommets">
-      <ClientProjectMenu homePath={homePath} />
       <article aria-labelledby="vds-title">
         <header className="vds-intro">
           <ClientProjectNav homePath={homePath} />

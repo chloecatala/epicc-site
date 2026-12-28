@@ -27,3 +27,8 @@
 .legal-notice p {
   max-width: 65ch;
 }
+@media (width <= 900px) {
+  .legal-notice {
+    padding-top: 64px;
+  }
+}

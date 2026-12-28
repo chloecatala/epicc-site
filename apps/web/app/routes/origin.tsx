@@ -1,10 +1,7 @@
 import type { CSSProperties } from 'react';
 import { Artwork } from '../components/vitrine/artwork';
 import { ClientProjectFooter } from '../components/vitrine/client-project-footer';
-import {
-  ClientProjectMenu,
-  ClientProjectNav,
-} from '../components/vitrine/client-project-nav';
+import { ClientProjectNav } from '../components/vitrine/client-project-nav';
 import { origin } from '../site';
 
 const missions = [
@@ -120,7 +117,6 @@ function CollageTile({ tile }: { tile: Tile }) {
 export default function Origin({ homePath }: { homePath: string }) {
   return (
     <main id="contenu" className="client-project origin">
-      <ClientProjectMenu homePath={homePath} />
       <article aria-labelledby="origin-title">
         <header className="origin-intro">
           <ClientProjectNav homePath={homePath} />

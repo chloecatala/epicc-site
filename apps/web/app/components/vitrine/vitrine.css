@@ -19,13 +19,6 @@
   font-style: normal;
   font-display: swap;
 }
-@font-face {
-  font-family: 'Abhaya Libre';
-  src: url('../fonts/abhaya-libre-bold.woff2') format('woff2');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
 body:has(.vitrine) {
   background: #fff;
 }
@@ -122,91 +115,24 @@ body:has(.vitrine) {
   align-items: center;
   justify-content: flex-end;
   z-index: 4;
-}
-.vitrine-navigation,
-.vitrine-menu-nav {
   color: var(--vitrine-paper);
   font:
     700 var(--vitrine-heading) / 1 'Abhaya Libre',
     serif;
   letter-spacing: -0.06em;
 }
-/* « Menu » suit le défilement. menu-tone.ts le passe en noir ou en blanc ;
-   sans JavaScript, il inverse les couleurs qui passent dessous. */
-.vitrine-menu-nav {
-  position: sticky;
-  top: 16px;
-  z-index: 5;
-  width: fit-content;
-  height: 0;
-  margin: 2.4cqw 0 -2.4cqw 2.24%;
-  mix-blend-mode: difference;
-}
-.vitrine-menu-nav[data-tone] {
-  color: var(--vitrine-ink);
-  mix-blend-mode: normal;
-}
-.vitrine-menu-nav[data-tone='light'] {
-  color: var(--vitrine-paper);
-}
-.vitrine-menu-nav:has(.vitrine-menu[open]) {
-  mix-blend-mode: normal;
-}
-.vitrine-menu {
-  position: relative;
-}
-.vitrine-menu[open] .vitrine-menu-label {
-  background: var(--vitrine-paper);
-  color: var(--vitrine-ink);
-}
 .vitrine-navigation-sections {
   display: flex;
   gap: 2cqw;
 }
-.vitrine-navigation-sections a,
-.vitrine-menu-label {
+.vitrine-navigation-sections a {
   padding: 0.2em 0.7em;
   border: 1px solid;
 }
-.vitrine-navigation a,
-.vitrine-menu-nav :is(a, summary) {
-  display: flex;
-  align-items: center;
-  min-height: 44px;
-}
-.vitrine-navigation-sections {
-  align-items: center;
-}
-.vitrine-navigation .vitrine-navigation-sections a {
-  min-height: 0;
-}
-.vitrine-navigation a:hover,
-.vitrine-menu summary:hover {
+.vitrine-navigation a:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.vitrine-menu summary {
-  list-style: none;
-  cursor: pointer;
-}
-.vitrine-menu summary::-webkit-details-marker {
-  display: none;
-}
-.vitrine-menu-panel {
-  position: absolute;
-  top: calc(100% + 18px);
-  left: 0;
-  display: grid;
-  gap: 16px;
-  padding: 24px;
-  width: max-content;
-  max-width: 90vw;
-  border: 1px solid;
-  background: var(--vitrine-paper);
-  color: var(--vitrine-ink);
-  font-size: 14px;
-}
-
 .vitrine-services {
   margin: calc(var(--vitrine-section-gap) * 1.75) 12% 0;
   scroll-margin-top: 32px;
@@ -1135,83 +1061,9 @@ a.vitrine-instagram-follow:hover {
     color: var(--vitrine-ink);
     border-bottom: 1px solid #0002;
   }
-  .vitrine-menu-nav,
-  .vitrine-menu-nav[data-tone] {
-    position: fixed;
-    top: 0;
-    left: 5%;
-    display: flex;
-    align-items: center;
-    height: var(--vitrine-bar-height);
-    margin: 0;
-    color: var(--vitrine-ink);
-    mix-blend-mode: normal;
-  }
-  .vitrine-menu {
-    position: static;
-  }
   .vitrine-navigation-actions {
     display: none;
   }
-  .vitrine-menu-label {
-    display: none;
-  }
-  .vitrine-burger,
-  .vitrine-burger::before,
-  .vitrine-burger::after {
-    display: block;
-    width: 24px;
-    height: 2px;
-    background: currentColor;
-    transition:
-      transform 0.2s,
-      background-color 0.2s;
-  }
-  .vitrine-burger {
-    position: relative;
-  }
-  .vitrine-burger::before,
-  .vitrine-burger::after {
-    content: '';
-    position: absolute;
-    left: 0;
-  }
-  .vitrine-burger::before {
-    top: -7px;
-  }
-  .vitrine-burger::after {
-    top: 7px;
-  }
-  .vitrine-menu[open] .vitrine-burger {
-    background: transparent;
-  }
-  .vitrine-menu[open] .vitrine-burger::before {
-    transform: translateY(7px) rotate(45deg);
-  }
-  .vitrine-menu[open] .vitrine-burger::after {
-    transform: translateY(-7px) rotate(-45deg);
-  }
-  .vitrine-menu summary {
-    justify-content: center;
-    width: 44px;
-  }
-  .vitrine-menu-panel {
-    position: fixed;
-    top: var(--vitrine-bar-height);
-    right: 0;
-    left: 0;
-    max-width: none;
-    width: auto;
-    padding: 16px 5% 24px;
-    border-width: 0 0 1px;
-    font-size: 20px;
-  }
-  .vitrine-menu-panel a {
-    min-height: 44px;
-    display: flex;
-    align-items: center;
-  }
-
   .vitrine-services {
     margin: calc(var(--vitrine-section-gap) * 1.5) 10% 0;
   }

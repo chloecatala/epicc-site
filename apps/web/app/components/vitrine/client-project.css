@@ -21,14 +21,6 @@
   font-display: swap;
 }
 
-@font-face {
-  font-family: 'Abhaya Libre';
-  src: url('../fonts/abhaya-libre-bold.woff2') format('woff2');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
 .client-project {
   --nav-top: 22px;
   --nav-edge: 20px;
@@ -66,36 +58,13 @@
   padding-inline-start: 56px;
 }
 
-.project-nav,
-.project-menu {
+.project-nav {
   font-family: 'Abhaya Libre', serif;
   font-weight: 700;
   font-size: var(--nav-size);
   line-height: 1.25;
   letter-spacing: -0.06em;
   text-transform: uppercase;
-}
-
-/* « Menu » suit le défilement. menu-tone.ts le passe en noir ou en blanc ;
-   sans JavaScript, il inverse les couleurs qui passent dessous. */
-.project-menu {
-  position: sticky;
-  top: 16px;
-  z-index: 20;
-  width: fit-content;
-  height: 0;
-  margin: var(--nav-top) 0 calc(-1 * var(--nav-top)) var(--nav-edge);
-  color: #fff;
-  mix-blend-mode: difference;
-}
-
-.project-menu[data-tone] {
-  color: #000;
-  mix-blend-mode: normal;
-}
-
-.project-menu[data-tone='light'] {
-  color: #fff;
 }
 
 .project-nav ul {
@@ -106,8 +75,7 @@
   gap: 6px clamp(4px, 1.5cqw, 28px);
 }
 
-.project-nav a,
-.project-menu a {
+.project-nav a {
   position: relative;
   display: block;
   padding: 0.1em clamp(4px, 0.8cqw, 14px);
@@ -115,21 +83,19 @@
 }
 
 /* Cadre bas, mais zone de clic confortable au doigt. */
-.project-nav a::after,
-.project-menu a::after {
+.project-nav a::after {
   content: '';
   position: absolute;
   inset: -10px 0;
 }
 
-.project-nav a:hover,
-.project-menu a:hover {
+.project-nav a:hover {
   text-decoration: underline;
 }
 
 @media (width >= 1200px) {
   .client-project {
-    --nav-top: 3.854cqw;
+    --nav-top: 2.4cqw;
     --nav-edge: 7.65cqw;
   }
 
@@ -174,10 +140,6 @@
   grid-template-rows: auto 1fr;
   min-height: 100svh;
   padding: 24px max(24px, 4cqw);
-}
-
-.under-construction :is(.project-nav, .project-menu) {
-  grid-area: 1 / 1;
 }
 
 .under-construction .project-nav {

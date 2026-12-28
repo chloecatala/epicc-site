@@ -81,22 +81,17 @@ const contactForm = document.querySelector<HTMLFormElement>(
 );
 if (contactForm) sendContactRequests(contactForm);
 
-const floatingMenu = document.querySelector<HTMLElement>(
-  '.vitrine-menu-nav, .project-menu',
-);
-const floatingLabel = floatingMenu?.querySelector<HTMLElement>(
-  '.vitrine-menu-label, a',
-);
-if (floatingMenu && floatingLabel)
-  matchMenuToBackground(floatingMenu, floatingLabel);
-
-const menu = document.querySelector<HTMLDetailsElement>('.vitrine-menu');
-menu?.addEventListener('click', (event) => {
-  if ((event.target as Element).closest('a')) menu.open = false;
-});
-menu?.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape') menu.open = false;
-});
+const menu = document.querySelector<HTMLDetailsElement>('.site-menu details');
+if (menu) {
+  matchMenuToBackground(menu.parentElement!, menu.querySelector('summary')!);
+  document.addEventListener('click', ({ target }) => {
+    const inside = menu.contains(target as Node);
+    if (!inside || (target as Element).closest('a')) menu.open = false;
+  });
+  document.addEventListener('keydown', ({ key }) => {
+    if (key === 'Escape') menu.open = false;
+  });
+}
 
 const expertiseToggles = document.querySelectorAll<HTMLButtonElement>(
   '.vitrine-service-toggle',
