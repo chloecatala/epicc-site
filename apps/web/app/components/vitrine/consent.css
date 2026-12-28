@@ -97,9 +97,12 @@
   margin: 0;
   text-align: center;
 }
-.vitrine-instagram-consent p {
+.vitrine .vitrine-instagram-consent p {
   max-width: 46ch;
   margin: 0;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
 }
 .vitrine-instagram-consent button[hidden] {
   display: none;

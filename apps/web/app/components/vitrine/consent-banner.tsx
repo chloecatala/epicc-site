@@ -17,9 +17,9 @@ export function ConsentBanner({
         <h2 id="consent-title">Vos choix sur les cookies</h2>
         <p id="consent-description">
           Avec votre accord, nous mesurons l’audience du site (Google Analytics)
-          et nous affichons nos publications Instagram (Meta). Rien n’est chargé
-          avant votre choix, que vous pouvez modifier à tout moment depuis «
-          Gérer mes cookies » en bas de page.{' '}
+          et nous affichons nos publications Instagram (Meta). Ces deux services
+          ne sont pas chargés avant votre choix, que vous pouvez modifier à tout
+          moment depuis « Gérer mes cookies » en bas de page.{' '}
           <a href={legalNoticePath + consentPolicyAnchor}>En savoir plus</a>
         </p>
         <form className="consent-details" id="consent-details" hidden>
