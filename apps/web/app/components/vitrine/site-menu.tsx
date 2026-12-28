@@ -1,14 +1,6 @@
 import { projects } from '../../content/projects';
 
-const sections = [
-  { anchor: 'epicc', label: 'L’esprit EPICC' },
-  { anchor: 'a-propos', label: 'À propos de Chloé' },
-  { anchor: 'prestations', label: 'Les expertises' },
-  { anchor: 'projets', label: 'Les projets clients' },
-  { anchor: 'contact', label: 'Contact' },
-];
-
-/** Burger fixe, présent sur toutes les pages. */
+/** « Menu » fixe, présent sur toutes les pages. */
 export function SiteMenu({
   basePath,
   homePath,
@@ -21,34 +13,44 @@ export function SiteMenu({
   return (
     <nav className="site-menu" aria-label="Menu du site">
       <details>
-        <summary aria-label="Menu">
-          <span className="site-menu-burger" aria-hidden="true" />
+        <summary>
+          <span className="site-menu-label">Menu</span>
         </summary>
-        <div className="site-menu-panel">
-          <ul>
-            <li>
-              <a href={homePath}>Accueil</a>
-            </li>
-            {sections.map(({ anchor, label }) => (
-              <li key={anchor}>
-                <a href={`${homePath}#${anchor}`}>{label}</a>
-              </li>
-            ))}
-            <li>
-              <a href={legalNoticePath}>Mentions légales</a>
-            </li>
-          </ul>
-          <ul className="site-menu-clients" aria-label="Pages clients">
-            {projects.map(
-              ({ name, page }) =>
-                page && (
-                  <li key={name}>
-                    <a href={basePath + page.path}>{name}</a>
-                  </li>
-                ),
-            )}
-          </ul>
-        </div>
+        <ul className="site-menu-panel">
+          <li>
+            <a href={homePath}>Accueil</a>
+          </li>
+          <li>
+            <a href={`${homePath}#epicc`}>L’esprit EPICC</a>
+          </li>
+          <li>
+            <a href={`${homePath}#a-propos`}>À propos de Chloé</a>
+          </li>
+          <li>
+            <a href={`${homePath}#prestations`}>Les expertises</a>
+          </li>
+          <li>
+            <details className="site-menu-projects">
+              <summary>Les projets clients</summary>
+              <ul>
+                {projects.map(
+                  ({ name, page }) =>
+                    page && (
+                      <li key={name}>
+                        <a href={basePath + page.path}>{name}</a>
+                      </li>
+                    ),
+                )}
+              </ul>
+            </details>
+          </li>
+          <li>
+            <a href={`${homePath}#contact`}>Contact</a>
+          </li>
+          <li>
+            <a href={legalNoticePath}>Mentions légales</a>
+          </li>
+        </ul>
       </details>
     </nav>
   );

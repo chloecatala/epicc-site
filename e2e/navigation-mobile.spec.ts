@@ -1,20 +1,15 @@
 import { expect, test } from '@playwright/test';
 
-test('le menu burger mobile liste les sections puis les pages clients', async ({
+test('le menu mobile ne montre les pages clients qu’au clic sur « Les projets clients »', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  await page.locator('.site-menu summary').click();
+  await page.locator('.site-menu-label').click();
 
-  await expect(page.locator('.site-menu-panel ul:first-child a')).toHaveText([
-    'Accueil',
-    'L’esprit EPICC',
-    'À propos de Chloé',
-    'Les expertises',
-    'Les projets clients',
-    'Contact',
-    'Mentions légales',
-  ]);
-  await expect(page.locator('.site-menu-clients a')).toHaveCount(14);
+  const clients = page.locator('.site-menu-projects a');
+  await expect(clients).toHaveCount(14);
+  await expect(clients.first()).toBeHidden();
+  await page.locator('.site-menu-projects summary').click();
+  await expect(clients.first()).toBeVisible();
 });

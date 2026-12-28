@@ -1,5 +1,4 @@
 import { sendContactRequests } from './contact-form';
-import { matchMenuToBackground } from './menu-tone';
 
 const pointerLogo = document.querySelector<HTMLElement>('.epicc-pointer-logo');
 if (pointerLogo) {
@@ -83,7 +82,15 @@ if (contactForm) sendContactRequests(contactForm);
 
 const menu = document.querySelector<HTMLDetailsElement>('.site-menu details');
 if (menu) {
-  matchMenuToBackground(menu.parentElement!, menu.querySelector('summary')!);
+  const updatePosition = () =>
+    menu.parentElement!.toggleAttribute('data-top', scrollY < 10);
+  addEventListener('scroll', updatePosition, { passive: true });
+  updatePosition();
+  menu.addEventListener('toggle', () => {
+    if (!menu.open)
+      menu.querySelector<HTMLDetailsElement>('.site-menu-projects')!.open =
+        false;
+  });
   document.addEventListener('click', ({ target }) => {
     const inside = menu.contains(target as Node);
     if (!inside || (target as Element).closest('a')) menu.open = false;
