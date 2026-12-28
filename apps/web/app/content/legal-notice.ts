@@ -1,3 +1,5 @@
+import { goatCounterCode } from './audience';
+
 export const legalNoticePath = '/mentions-legales/';
 
 export const legalNoticeTitle = 'Mentions légales | EPICC';
@@ -44,6 +46,11 @@ export const legalSections: readonly LegalSection[] = [
     paragraphs: [
       'Les informations saisies dans le formulaire de contact (nom, prénom, adresse e-mail et message) servent uniquement à répondre à votre demande. Elles sont transmises par le service Web3Forms et ne sont ni vendues ni cédées.',
       'Le flux des publications Instagram est fourni par Instagram (Meta), qui peut déposer des cookies ou traceurs depuis votre navigateur.',
+      ...(goatCounterCode
+        ? [
+            'La fréquentation du site est mesurée avec GoatCounter, sans cookie. Les statistiques sont anonymes : pages vues, site de provenance, pays, langue, navigateur et taille d’écran. L’adresse IP n’est pas conservée.',
+          ]
+        : []),
       'Conformément au RGPD, vous disposez d’un droit d’accès, de rectification et de suppression de vos données : écrivez à contact@epiccommunication.fr.',
     ],
   },

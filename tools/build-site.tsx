@@ -22,6 +22,7 @@ import Origin from '../apps/web/app/routes/origin';
 import UnderConstruction from '../apps/web/app/routes/under-construction';
 import TroisSoeurs from '../apps/web/app/routes/trois-soeurs';
 import ViandesDesSommets from '../apps/web/app/routes/viandes-des-sommets';
+import { goatCounterCode } from '../apps/web/app/content/audience';
 import {
   legalNoticeDescription,
   legalNoticePath,
@@ -441,6 +442,13 @@ function renderPage({
           <script type="module" src={script} />
           {supplementaryScript && (
             <script type="module" src={supplementaryScript} />
+          )}
+          {goatCounterCode && (
+            <script
+              async
+              data-goatcounter={`https://${goatCounterCode}.goatcounter.com/count`}
+              src="https://gc.zgo.at/count.js"
+            />
           )}
         </head>
         <body>
