@@ -91,9 +91,8 @@
     height: calc(2400 * var(--u));
   }
 
-  .soeurs-intro .project-nav {
-    top: calc(74 * var(--u));
-    font-size: calc(27 * var(--u));
+  .soeurs {
+    --nav-size: calc(27 * var(--u));
   }
 
   .soeurs-cover {
@@ -194,9 +193,8 @@
     padding: 22px 20px 32px;
   }
 
-  .soeurs-intro .project-nav {
-    position: static;
-    font-size: 13px;
+  .soeurs {
+    --nav-size: 13px;
   }
 
   .soeurs-cover {

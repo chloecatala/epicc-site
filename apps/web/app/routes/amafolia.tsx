@@ -1,6 +1,9 @@
 import { Artwork } from '../components/vitrine/artwork';
 import { ClientProjectFooter } from '../components/vitrine/client-project-footer';
-import { ClientProjectNav } from '../components/vitrine/client-project-nav';
+import {
+  ClientProjectMenu,
+  ClientProjectNav,
+} from '../components/vitrine/client-project-nav';
 import { amafolia } from '../site';
 
 const tablierPhotos = [
@@ -27,6 +30,7 @@ export default function Amafolia({
 }) {
   return (
     <main id="contenu" className="client-project amafolia">
+      <ClientProjectMenu homePath={homePath} />
       <article aria-labelledby="amafolia-title">
         <header className="amafolia-intro">
           <ClientProjectNav homePath={homePath} />

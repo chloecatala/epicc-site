@@ -1,4 +1,5 @@
 import { sendContactRequests } from './contact-form';
+import { matchMenuToBackground } from './menu-tone';
 
 const pointerLogo = document.querySelector<HTMLElement>('.epicc-pointer-logo');
 if (pointerLogo) {
@@ -79,6 +80,15 @@ const contactForm = document.querySelector<HTMLFormElement>(
   '.vitrine-contact-form',
 );
 if (contactForm) sendContactRequests(contactForm);
+
+const floatingMenu = document.querySelector<HTMLElement>(
+  '.vitrine-menu-nav, .project-menu',
+);
+const floatingLabel = floatingMenu?.querySelector<HTMLElement>(
+  '.vitrine-menu-label, a',
+);
+if (floatingMenu && floatingLabel)
+  matchMenuToBackground(floatingMenu, floatingLabel);
 
 const menu = document.querySelector<HTMLDetailsElement>('.vitrine-menu');
 menu?.addEventListener('click', (event) => {

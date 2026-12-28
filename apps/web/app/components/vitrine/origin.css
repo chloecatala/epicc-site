@@ -90,9 +90,8 @@
     width: 100%;
   }
 
-  .origin-intro .project-nav {
-    top: calc(74 * var(--u));
-    font-size: calc(27 * var(--u));
+  .origin {
+    --nav-size: calc(27 * var(--u));
   }
 
   .origin-missions,
@@ -222,9 +221,8 @@
     padding: 22px 20px 32px;
   }
 
-  .origin-intro .project-nav {
-    position: static;
-    font-size: 13px;
+  .origin {
+    --nav-size: 13px;
   }
 
   .origin-cover {

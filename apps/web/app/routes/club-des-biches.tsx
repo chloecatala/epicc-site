@@ -1,6 +1,9 @@
 import { Artwork } from '../components/vitrine/artwork';
 import { ClientProjectFooter } from '../components/vitrine/client-project-footer';
-import { ClientProjectNav } from '../components/vitrine/client-project-nav';
+import {
+  ClientProjectMenu,
+  ClientProjectNav,
+} from '../components/vitrine/client-project-nav';
 import { useVitrineImage } from '../components/vitrine/media';
 import { clubDesBiches } from '../site';
 
@@ -157,6 +160,7 @@ export default function ClubDesBiches({
 }) {
   return (
     <main id="contenu" className="client-project biches">
+      <ClientProjectMenu homePath={homePath} />
       <article aria-labelledby="biches-title">
         <header className="biches-intro">
           <ClientProjectNav homePath={homePath} />

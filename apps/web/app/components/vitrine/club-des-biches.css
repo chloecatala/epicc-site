@@ -1,6 +1,8 @@
 .biches {
   --biches-edge: clamp(20px, 7.2cqw, 138px);
   --biches-rule: #d9d9d9;
+  --nav-top: clamp(16px, 2.4cqw, 46px);
+  --nav-edge: var(--biches-edge);
   font-family: 'Roboto Mono', monospace;
 }
 
@@ -22,8 +24,8 @@
 
 .biches-intro .project-nav {
   position: absolute;
-  top: clamp(16px, 2.4cqw, 46px);
-  inset-inline: var(--biches-edge);
+  top: var(--nav-top);
+  inset-inline: var(--nav-edge);
   z-index: 1;
   color: #fff;
   text-transform: uppercase;

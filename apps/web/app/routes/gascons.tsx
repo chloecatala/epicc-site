@@ -1,7 +1,10 @@
 import type { CSSProperties } from 'react';
 import { Artwork } from '../components/vitrine/artwork';
 import { ClientProjectFooter } from '../components/vitrine/client-project-footer';
-import { ClientProjectNav } from '../components/vitrine/client-project-nav';
+import {
+  ClientProjectMenu,
+  ClientProjectNav,
+} from '../components/vitrine/client-project-nav';
 import { gascons } from '../site';
 
 const interventions = [
@@ -152,6 +155,7 @@ export default function Gascons({
 }) {
   return (
     <main id="contenu" className="client-project gascons">
+      <ClientProjectMenu homePath={homePath} />
       <article aria-labelledby="gascons-title">
         <header className="gascons-intro">
           <ClientProjectNav homePath={homePath} />
